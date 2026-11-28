@@ -4,6 +4,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.database import init_db
 from app.api import health
 from app.config import settings
+from app.middleware import (
+    SecurityHeadersMiddleware,
+    RateLimitMiddleware,
+    ErrorSanitizationMiddleware,
+    RequestLoggingMiddleware
+)
 import logging
 
 # Configure logging
@@ -39,6 +45,23 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Add security middlewares (order matters!)
+# 1. Request logging (first to log everything)
+app.add_middleware(RequestLoggingMiddleware)
+
+# 2. Error sanitization (catch all errors)
+app.add_middleware(ErrorSanitizationMiddleware)
+
+# 3. Rate limiting (after logging, before business logic)
+app.add_middleware(
+    RateLimitMiddleware,
+    requests_per_minute=60,  # 60 requests per minute per IP
+    requests_per_hour=1000   # 1000 requests per hour per IP
+)
+
+# 4. Security headers (last, so they're added to all responses)
+app.add_middleware(SecurityHeadersMiddleware)
 
 # Include routers
 app.include_router(health.router, prefix="/api", tags=["health"])
