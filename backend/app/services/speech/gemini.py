@@ -18,7 +18,7 @@ class GeminiSpeechProvider(BaseSpeechProvider):
 
     def __init__(self):
         """Initialize the Gemini speech provider."""
-        from app.core.config import settings
+        from app.config import settings
         
         self.api_key = settings.GEMINI_API_KEY
         if not self.api_key:
