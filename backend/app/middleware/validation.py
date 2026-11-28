@@ -284,18 +284,28 @@ class InputSanitizer:
         if not date_str:
             return False, "Date string is empty"
         
-        # Try ISO format
+        # Try ISO formats
         formats = [
-            "%Y-%m-%d",
-            "%Y-%m-%dT%H:%M:%S",
-            "%Y-%m-%dT%H:%M:%S.%f",
+            "%Y-%m-%d",               # Date only: 2026-11-28
+            "%Y-%m-%dT%H:%M:%S",      # With time: 2026-11-28T15:30:00
+            "%Y-%m-%dT%H:%M:%S.%f",   # With microseconds: 2026-11-28T15:30:00.123456
         ]
         
         for fmt in formats:
             try:
-                datetime.strptime(date_str[:len(fmt)], fmt)
+                datetime.strptime(date_str, fmt)
                 return True, ""
             except ValueError:
+                # Try parsing just the prefix for formats with varying length
+                try:
+                    if 'T' in fmt and 'T' in date_str:
+                        # For ISO formats, try parsing up to seconds
+                        prefix = date_str.split('.')[0]  # Remove microseconds if present
+                        if fmt == "%Y-%m-%dT%H:%M:%S":
+                            datetime.strptime(prefix, fmt)
+                            return True, ""
+                except:
+                    pass
                 continue
         
         return False, f"Invalid date format. Expected YYYY-MM-DD or ISO 8601"
