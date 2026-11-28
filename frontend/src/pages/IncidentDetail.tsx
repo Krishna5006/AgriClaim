@@ -10,9 +10,10 @@ import type { Incident } from '../types';
 interface IncidentDetailProps {
   incidentId: number;
   onBack: () => void;
+  onNavigateToEvidence: () => void;
 }
 
-export function IncidentDetail({ incidentId, onBack }: IncidentDetailProps) {
+export function IncidentDetail({ incidentId, onBack, onNavigateToEvidence }: IncidentDetailProps) {
   const [incident, setIncident] = useState<Incident | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -286,12 +287,18 @@ export function IncidentDetail({ incidentId, onBack }: IncidentDetailProps) {
                 <p className="text-sm text-green-800 mb-3">
                   All basic information collected. Next steps:
                 </p>
-                <ul className="text-xs text-green-700 space-y-1">
+                <ul className="text-xs text-green-700 space-y-1 mb-3">
                   <li>• Add photo evidence</li>
                   <li>• Capture GPS location</li>
                   <li>• Get weather data</li>
                   <li>• Generate PDF report</li>
                 </ul>
+                <button
+                  onClick={onNavigateToEvidence}
+                  className="w-full bg-leaf-green text-white py-2 rounded-lg hover:bg-forest-green"
+                >
+                  Continue to Evidence →
+                </button>
               </div>
             )}
           </div>

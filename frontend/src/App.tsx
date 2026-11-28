@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import { Welcome } from './pages/Welcome'
 import { IncidentDetail } from './pages/IncidentDetail'
+import { EvidencePage } from './pages/EvidencePage'
 import { apiClient } from './api/client'
 
+type View = 'welcome' | 'incident' | 'evidence';
+
 function App() {
-  const [currentView, setCurrentView] = useState<'welcome' | 'incident'>('welcome')
+  const [currentView, setCurrentView] = useState<View>('welcome')
   const [currentIncidentId, setCurrentIncidentId] = useState<number | null>(null)
+  const [language, setLanguage] = useState<string>('hi')
 
   const handleDemoStart = (incidentId: number) => {
     setCurrentIncidentId(incidentId)
@@ -25,9 +29,17 @@ function App() {
     }
   }
 
+  const handleNavigateToEvidence = () => {
+    setCurrentView('evidence')
+  }
+
   const handleBack = () => {
     setCurrentView('welcome')
     setCurrentIncidentId(null)
+  }
+
+  const handleBackToIncident = () => {
+    setCurrentView('incident')
   }
 
   return (
@@ -42,6 +54,14 @@ function App() {
         <IncidentDetail 
           incidentId={currentIncidentId}
           onBack={handleBack}
+          onNavigateToEvidence={handleNavigateToEvidence}
+        />
+      )}
+      {currentView === 'evidence' && currentIncidentId && (
+        <EvidencePage
+          incidentId={currentIncidentId}
+          onBack={handleBackToIncident}
+          language={language}
         />
       )}
     </>

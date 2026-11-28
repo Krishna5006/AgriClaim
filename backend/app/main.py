@@ -55,6 +55,10 @@ app.include_router(conversations.router, prefix="/api/incidents", tags=["convers
 from app.api import demo
 app.include_router(demo.router, prefix="/api/demo", tags=["demo"])
 
+# Import evidence router
+from app.api import evidence
+app.include_router(evidence.router, prefix="/api/incidents", tags=["evidence"])
+
 
 @app.on_event("startup")
 async def startup_event():
