@@ -43,6 +43,10 @@ app.add_middleware(
 # Include routers
 app.include_router(health.router, prefix="/api", tags=["health"])
 
+# Import config router
+from app.api import config
+app.include_router(config.router, prefix="/api/config", tags=["config"])
+
 # Import incidents router
 from app.api import incidents
 app.include_router(incidents.router, prefix="/api/incidents", tags=["incidents"])

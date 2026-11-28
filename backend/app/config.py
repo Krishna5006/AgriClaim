@@ -85,13 +85,29 @@ def get_ai_provider():
     if settings.ai_mode == "live" and is_live_ai_available():
         # Import here to avoid circular dependency
         try:
-            from app.services.ai.gemini import GeminiAIProvider
-            return GeminiAIProvider()
-        except ImportError:
+            if settings.llm_provider == "gemini":
+                from app.services.ai.gemini import GeminiAIProvider
+                import logging
+                logging.info("Using Gemini AI provider (live mode)")
+                return GeminiAIProvider()
+            elif settings.llm_provider == "openai":
+                # Future: OpenAI GPT provider
+                import logging
+                logging.warning("OpenAI provider not yet implemented, falling back to mock")
+                return MockAIProvider()
+        except ValueError as e:
             import logging
-            logging.warning("Gemini provider not available, falling back to mock")
+            logging.warning(f"Live AI provider initialization failed: {e}")
+            logging.warning("Falling back to mock provider")
+            return MockAIProvider()
+        except ImportError as e:
+            import logging
+            logging.warning(f"AI provider import failed: {e}")
+            logging.warning("Falling back to mock provider")
             return MockAIProvider()
     
+    import logging
+    logging.info("Using Mock AI provider (demo mode)")
     return MockAIProvider()
 
 
@@ -103,12 +119,22 @@ def get_speech_provider():
     if settings.ai_mode == "live" and is_live_speech_available():
         try:
             from app.services.speech.whisper import WhisperSpeechProvider
-            return WhisperSpeechProvider()
-        except ImportError:
             import logging
-            logging.warning("Whisper provider not available, falling back to mock")
+            logging.info("Using Whisper speech provider (live mode)")
+            return WhisperSpeechProvider()
+        except ValueError as e:
+            import logging
+            logging.warning(f"Live speech provider initialization failed: {e}")
+            logging.warning("Falling back to mock provider")
+            return MockSpeechProvider()
+        except ImportError as e:
+            import logging
+            logging.warning(f"Speech provider import failed: {e}")
+            logging.warning("Falling back to mock provider")
             return MockSpeechProvider()
     
+    import logging
+    logging.info("Using Mock speech provider (demo mode)")
     return MockSpeechProvider()
 
 

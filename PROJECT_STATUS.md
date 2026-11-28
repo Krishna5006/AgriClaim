@@ -4,8 +4,8 @@
 
 - **Project:** AgriClaim
 - **Objective:** Voice-first crop loss intimation and evidence preparation assistant
-- **Development status:** In Progress (Phase 4: 100% complete)
-- **Current phase:** Phase 4 — Weather, deadline tracking, and PDF report (COMPLETE)
+- **Development status:** In Progress (Phase 5: 100% complete)
+- **Current phase:** Phase 5 — Live AI provider integration (COMPLETE)
 - **Last updated:** 2026-11-28
 - **Current operating mode:** Demo Mode (default)
 - **Application startup status:** Backend running on localhost:8000
@@ -19,7 +19,7 @@
 - [x] Phase 2 — Voice interaction and incident intake (COMPLETE)
 - [x] Phase 3 — Camera, GPS, and evidence management (COMPLETE)
 - [x] Phase 4 — Weather, deadline tracking, and PDF report (COMPLETE)
-- [ ] Phase 5 — Live AI provider integration
+- [x] Phase 5 — Live AI provider integration (COMPLETE)
 - [ ] Phase 6 — Offline persistence and security hardening
 - [ ] Phase 7 — Testing, documentation, and final demo
 
@@ -89,9 +89,9 @@
 ### Voice and AI
 
 - [x] Demo speech provider
-- [ ] Live speech provider (structure ready)
+- [x] Live speech provider (Whisper - COMPLETE)
 - [x] Demo AI provider
-- [x] Live AI provider (Gemini - structure ready)
+- [x] Live AI provider (Gemini - COMPLETE)
 - [x] Provider abstraction
 - [x] Hindi transcription (demo)
 - [x] English transcription (demo)
@@ -101,6 +101,9 @@
 - [x] Conversation context management
 - [x] Response playback (frontend)
 - [x] API failure fallback
+- [x] Mode switching (demo/live)
+- [x] API key validation
+- [x] Provider status endpoints
 
 ### Evidence
 
@@ -266,20 +269,22 @@ None currently.
 ## 8. Next Action — MOST IMPORTANT SECTION
 
 ### Current Phase
-Phase 5 — Live AI provider integration (0% complete)
+Phase 6 — Offline persistence and security hardening (0% complete)
 
 ### Last Completed Task
-Phase 4 complete: Weather API, deadline tracking, PDF report generation, countdown and checklist components
+Phase 5 complete: Gemini AI provider, Whisper speech provider, mode switching API, provider status endpoints, complete live mode documentation
 
 ### Next Task
-Implement Phase 5: Live AI provider integration (Gemini and Whisper)
+Implement Phase 6: Offline persistence with IndexedDB/Dexie.js and security hardening
 
 ### Instructions for the Next Session
-1. Test PDF report generation with real incident data
-2. Implement Gemini AI provider for live mode
-3. Implement Whisper speech provider for live transcription
-4. Update configuration to support live mode toggle
-5. Test end-to-end workflow in both demo and live modes
+1. Implement offline storage for incidents and evidence
+2. Add network status detection
+3. Implement sync queue for offline submissions
+4. Add security headers and CORS configuration
+5. Implement rate limiting
+6. Add input validation middleware
+7. Test offline-first workflow
 
 ---
 
