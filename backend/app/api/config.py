@@ -124,8 +124,12 @@ async def detailed_health():
                 )
             },
             "speech": {
-                "configured": settings.whisper_provider,
-                "api_key_set": bool(settings.openai_api_key) if settings.whisper_provider == "openai" else True
+                "configured": settings.speech_provider,
+                "api_key_set": (
+                    bool(settings.gemini_api_key) if settings.speech_provider == "gemini"
+                    else bool(settings.openai_api_key) if settings.speech_provider == "openai"
+                    else True
+                )
             },
             "weather": {
                 "configured": settings.weather_provider,
@@ -180,10 +184,16 @@ async def list_providers():
                 "active": settings.ai_mode == "demo",
                 "description": "Demo mode with pre-recorded transcripts"
             },
+            "gemini": {
+                "available": True,
+                "configured": bool(settings.gemini_api_key),
+                "active": settings.ai_mode == "live" and settings.speech_provider == "gemini" and bool(settings.gemini_api_key),
+                "description": "Google Gemini 1.5 Flash (multimodal audio)"
+            },
             "whisper": {
                 "available": True,
                 "configured": bool(settings.openai_api_key),
-                "active": settings.ai_mode == "live" and bool(settings.openai_api_key),
+                "active": settings.ai_mode == "live" and settings.speech_provider == "openai" and bool(settings.openai_api_key),
                 "description": "OpenAI Whisper API"
             }
         },

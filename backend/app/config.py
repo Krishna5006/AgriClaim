@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     
     # Speech Provider
-    whisper_provider: Literal["openai", "mock"] = "openai"
+    speech_provider: Literal["openai", "gemini", "mock"] = "gemini"
     
     # Weather Provider
     weather_provider: Literal["open_meteo", "mock"] = "open_meteo"
@@ -71,7 +71,10 @@ def is_live_speech_available() -> bool:
     if settings.ai_mode != "live":
         return False
     
-    if settings.whisper_provider == "openai" and settings.openai_api_key:
+    if settings.speech_provider == "openai" and settings.openai_api_key:
+        return True
+    
+    if settings.speech_provider == "gemini" and settings.gemini_api_key:
         return True
     
     return False
@@ -118,10 +121,16 @@ def get_speech_provider():
     
     if settings.ai_mode == "live" and is_live_speech_available():
         try:
-            from app.services.speech.whisper import WhisperSpeechProvider
-            import logging
-            logging.info("Using Whisper speech provider (live mode)")
-            return WhisperSpeechProvider()
+            if settings.speech_provider == "openai":
+                from app.services.speech.whisper import WhisperSpeechProvider
+                import logging
+                logging.info("Using Whisper (OpenAI) speech provider (live mode)")
+                return WhisperSpeechProvider()
+            elif settings.speech_provider == "gemini":
+                from app.services.speech.gemini import GeminiSpeechProvider
+                import logging
+                logging.info("Using Gemini speech provider (live mode)")
+                return GeminiSpeechProvider()
         except ValueError as e:
             import logging
             logging.warning(f"Live speech provider initialization failed: {e}")
