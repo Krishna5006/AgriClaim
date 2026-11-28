@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Welcome } from './pages/Welcome'
+import { IncidentDetail } from './pages/IncidentDetail'
+import { apiClient } from './api/client'
 
 function App() {
   const [currentView, setCurrentView] = useState<'welcome' | 'incident'>('welcome')
@@ -10,9 +12,22 @@ function App() {
     setCurrentView('incident')
   }
 
-  const handleNewIncident = () => {
-    // Will implement incident creation
-    alert('New incident creation coming soon!')
+  const handleNewIncident = async () => {
+    try {
+      // Create a new empty incident
+      const incident = await apiClient.createIncident({
+        workflow_status: 'draft'
+      })
+      setCurrentIncidentId(incident.id)
+      setCurrentView('incident')
+    } catch (err) {
+      alert('Failed to create incident. Please try again.')
+    }
+  }
+
+  const handleBack = () => {
+    setCurrentView('welcome')
+    setCurrentIncidentId(null)
   }
 
   return (
@@ -23,21 +38,11 @@ function App() {
           onNewIncident={handleNewIncident}
         />
       )}
-      {currentView === 'incident' && (
-        <div className="min-h-screen bg-warm-off-white flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-forest-green mb-4">
-              Incident #{currentIncidentId}
-            </h1>
-            <p className="text-gray-600">Incident details view coming soon...</p>
-            <button
-              onClick={() => setCurrentView('welcome')}
-              className="mt-6 bg-leaf-green text-white px-6 py-2 rounded-lg hover:bg-forest-green"
-            >
-              Back to Home
-            </button>
-          </div>
-        </div>
+      {currentView === 'incident' && currentIncidentId && (
+        <IncidentDetail 
+          incidentId={currentIncidentId}
+          onBack={handleBack}
+        />
       )}
     </>
   )
