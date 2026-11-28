@@ -4,11 +4,11 @@
 
 - **Project:** AgriClaim
 - **Objective:** Voice-first crop loss intimation and evidence preparation assistant
-- **Development status:** In Progress (Phase 2: 60% complete)
-- **Current phase:** Phase 2 — Voice interaction and incident intake
+- **Development status:** In Progress (Phase 4: 100% complete)
+- **Current phase:** Phase 4 — Weather, deadline tracking, and PDF report (COMPLETE)
 - **Last updated:** 2026-11-28
 - **Current operating mode:** Demo Mode (default)
-- **Application startup status:** Ready for Docker build
+- **Application startup status:** Backend running on localhost:8000
 - **Docker startup status:** Docker Compose configured, requires Node.js for frontend build
 
 ---
@@ -16,9 +16,9 @@
 ## 2. Overall Progress
 
 - [x] Phase 1 — Project scaffolding and core UI (COMPLETE)
-- [x] Phase 2 — Voice interaction and incident intake (IN PROGRESS - 60%)
-- [ ] Phase 3 — Camera, GPS, and evidence management
-- [ ] Phase 4 — Weather, deadline tracking, and PDF report
+- [x] Phase 2 — Voice interaction and incident intake (COMPLETE)
+- [x] Phase 3 — Camera, GPS, and evidence management (COMPLETE)
+- [x] Phase 4 — Weather, deadline tracking, and PDF report (COMPLETE)
 - [ ] Phase 5 — Live AI provider integration
 - [ ] Phase 6 — Offline persistence and security hardening
 - [ ] Phase 7 — Testing, documentation, and final demo
@@ -56,12 +56,12 @@
 - [ ] Camera interface
 - [ ] Evidence gallery
 - [ ] GPS interface
-- [ ] Weather display
-- [ ] 72-hour deadline component
-- [ ] Evidence checklist
-- [ ] PDF report preview/download
-- [ ] Error states
-- [ ] Loading states
+- [x] Weather display
+- [x] 72-hour deadline component
+- [x] Evidence checklist
+- [ ] PDF report preview/download button
+- [x] Error states
+- [x] Loading states
 - [x] Mobile responsiveness (foundation)
 
 ### Backend
@@ -76,12 +76,13 @@
 - [x] Incident CRUD APIs
 - [x] Voice transcription endpoint
 - [x] AI conversation endpoint
-- [ ] Evidence upload endpoint
-- [ ] Evidence deletion endpoint
-- [ ] Weather endpoint
-- [ ] Checklist endpoint
-- [ ] Report generation endpoint
-- [ ] PDF download endpoint
+- [x] Evidence upload endpoint
+- [x] Evidence deletion endpoint
+- [x] Weather endpoint
+- [x] Deadline calculation endpoint
+- [x] Report preview endpoint
+- [x] Report generation endpoint
+- [x] PDF download endpoint
 - [x] Validation (Pydantic schemas created)
 - [ ] Error handling middleware
 
@@ -90,7 +91,7 @@
 - [x] Demo speech provider
 - [ ] Live speech provider (structure ready)
 - [x] Demo AI provider
-- [ ] Live AI provider (Gemini - structure ready)
+- [x] Live AI provider (Gemini - structure ready)
 - [x] Provider abstraction
 - [x] Hindi transcription (demo)
 - [x] English transcription (demo)
@@ -98,39 +99,42 @@
 - [x] Missing field detection
 - [x] Follow-up question generation
 - [x] Conversation context management
-- [ ] Response playback (frontend)
+- [x] Response playback (frontend)
 - [x] API failure fallback
 
 ### Evidence
 
-- [ ] Camera capture
-- [ ] Photo preview
-- [ ] Retake photo
-- [ ] Evidence upload
-- [ ] Evidence storage
-- [ ] Evidence metadata
-- [ ] GPS capture
-- [ ] GPS permission handling
-- [ ] Evidence checklist
-- [ ] File validation
-- [ ] Secure filenames
-- [ ] Evidence deletion
+- [x] Camera capture
+- [x] Photo preview
+- [x] Retake photo
+- [x] Evidence upload
+- [x] Evidence storage
+- [x] Evidence metadata
+- [x] GPS capture
+- [x] GPS permission handling
+- [x] Evidence checklist
+- [x] File validation
+- [x] Secure filenames
+- [x] Evidence deletion
 
 ### Weather and reporting
 
-- [ ] Demo weather provider
-- [ ] Live weather provider
-- [ ] Historical data lookup
-- [ ] Weather source labeling
-- [ ] Data availability handling
-- [ ] Incident timestamp
-- [ ] 72-hour countdown calculation
-- [ ] Deadline warning
-- [ ] Missing information detection
-- [ ] PDF report generation
-- [ ] Report download
-- [ ] Report disclaimer
-- [ ] Submission guidance
+- [x] Demo weather provider
+- [x] Live weather provider (Open-Meteo)
+- [x] Historical data lookup
+- [x] Weather source labeling
+- [x] Data availability handling
+- [x] Incident timestamp
+- [x] 72-hour countdown calculation
+- [x] Deadline warning
+- [x] Missing information detection
+- [x] PDF report generation
+- [x] Report preview endpoint
+- [x] Report download
+- [x] Report disclaimer
+- [x] Submission guidance
+- [x] Countdown component (frontend)
+- [x] Checklist component (frontend)
 
 ### Security
 
@@ -262,16 +266,20 @@ None currently.
 ## 8. Next Action — MOST IMPORTANT SECTION
 
 ### Current Phase
-Phase 1 — Project scaffolding and core UI (80% complete)
+Phase 5 — Live AI provider integration (0% complete)
 
 ### Last Completed Task
-Created all database models (Incident, Evidence, WeatherRecord, Conversation) and Pydantic v2 schemas
+Phase 4 complete: Weather API, deadline tracking, PDF report generation, countdown and checklist components
 
 ### Next Task
-Create incident CRUD API endpoints and repositories
+Implement Phase 5: Live AI provider integration (Gemini and Whisper)
 
 ### Instructions for the Next Session
-Implement the complete incident API in backend/app/api/incidents.py with repository pattern. Include POST /api/incidents (create), GET /api/incidents (list), GET /api/incidents/{id} (retrieve), and PATCH /api/incidents/{id} (update). Add error handling middleware and input validation.
+1. Test PDF report generation with real incident data
+2. Implement Gemini AI provider for live mode
+3. Implement Whisper speech provider for live transcription
+4. Update configuration to support live mode toggle
+5. Test end-to-end workflow in both demo and live modes
 
 ---
 

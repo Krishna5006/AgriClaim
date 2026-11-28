@@ -21,3 +21,7 @@ class WeatherRead(BaseModel):
     is_simulated: bool
     
     model_config = ConfigDict(from_attributes=True)
+
+
+# Alias for backward compatibility
+WeatherRecordRead = WeatherRead

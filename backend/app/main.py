@@ -59,6 +59,14 @@ app.include_router(demo.router, prefix="/api/demo", tags=["demo"])
 from app.api import evidence
 app.include_router(evidence.router, prefix="/api/incidents", tags=["evidence"])
 
+# Import weather router
+from app.api import weather
+app.include_router(weather.router, prefix="/api", tags=["weather"])
+
+# Import reports router
+from app.api import reports
+app.include_router(reports.router, prefix="/api", tags=["reports"])
+
 
 @app.on_event("startup")
 async def startup_event():
