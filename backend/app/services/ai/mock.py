@@ -1,6 +1,6 @@
 """Mock AI provider for demo mode."""
 import re
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from app.services.ai.base import BaseAIProvider
 from app.schemas.incident import IncidentExtractionResult
 
@@ -11,7 +11,7 @@ class MockAIProvider(BaseAIProvider):
     async def extract_incident(
         self,
         transcript: str,
-        existing_data: Dict[str, Any] | None = None
+        existing_data: Optional[Dict[str, Any]] = None
     ) -> IncidentExtractionResult:
         """Extract incident data from transcript using pattern matching."""
         

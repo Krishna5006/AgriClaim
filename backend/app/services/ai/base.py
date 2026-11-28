@@ -1,6 +1,6 @@
 """Base AI provider interface."""
 from abc import ABC, abstractmethod
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from app.schemas.incident import IncidentExtractionResult
 
 
@@ -11,7 +11,7 @@ class BaseAIProvider(ABC):
     async def extract_incident(
         self,
         transcript: str,
-        existing_data: Dict[str, Any] | None = None
+        existing_data: Optional[Dict[str, Any]] = None
     ) -> IncidentExtractionResult:
         """
         Extract incident information from farmer's transcript.
